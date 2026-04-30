@@ -1,0 +1,23 @@
+[
+  {
+    "id": "BUG-101",
+    "title": "短信验证码过期后仍可登录",
+    "module": "auth",
+    "severity": "critical",
+    "root_cause": "验证码过期时间未参与校验"
+  },
+  {
+    "id": "BUG-214",
+    "title": "订单筛选跨月查询返回为空",
+    "module": "orders",
+    "severity": "high",
+    "root_cause": "时间范围查询条件拼接错误"
+  },
+  {
+    "id": "BUG-319",
+    "title": "退款驳回未记录操作时间",
+    "module": "refunds",
+    "severity": "medium",
+    "root_cause": "审计字段未回填"
+  }
+]

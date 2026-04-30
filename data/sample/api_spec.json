@@ -1,0 +1,37 @@
+{
+  "service": "shopping-platform",
+  "endpoints": [
+    {
+      "path": "/api/auth/login",
+      "method": "POST",
+      "module": "auth",
+      "description": "账号密码登录",
+      "request_fields": ["username", "password"],
+      "response_fields": ["challengeId", "requiresOtp"]
+    },
+    {
+      "path": "/api/auth/verify-otp",
+      "method": "POST",
+      "module": "auth",
+      "description": "短信验证码校验",
+      "request_fields": ["challengeId", "otpCode"],
+      "response_fields": ["token", "expiresAt"]
+    },
+    {
+      "path": "/api/orders",
+      "method": "GET",
+      "module": "orders",
+      "description": "订单列表查询",
+      "request_fields": ["status", "startTime", "endTime"],
+      "response_fields": ["items", "total"]
+    },
+    {
+      "path": "/api/refunds/review",
+      "method": "POST",
+      "module": "refunds",
+      "description": "退款审核",
+      "request_fields": ["refundId", "decision", "reason"],
+      "response_fields": ["reviewId", "operator", "reviewedAt"]
+    }
+  ]
+}
